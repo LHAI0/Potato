@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Utforska alla våra potatissorter – röda, lila och gula. Filtrera och lär dig mer om varje sort.">
+    <title>Alla Potatiser</title>
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+
+<body class="potatoes-page">
+
+    <header class="navbar">
+        <h1>Alla Potatiser</h1>
+        <nav>
+            <a href="/">Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="potatisDisplay">
+            <h3>Filtrera potatis</h3>
+
+            <div class="filters">
+                <button data-filter="all" class="active">Alla</button>
+                <button data-filter="red">Röda</button>
+                <button data-filter="purple">Lila</button>
+                <button data-filter="yellow">Gula</button>
+            </div>
+
+            <div class="cards">
+                <div class="card" data-type="red">
+                    <h4>Röda Potatiser</h4>
+                    <img src="../static/images/red_potatoes.jpg" alt="Röda potatisar i en skål">
+                    <p class="description" onclick="toggleText(this)">Beskrivning här...</p>
+                    <p class="hidden-text">Även känd som Red Bliss, dessa mångsidiga medelstora potatisar med röd skal har gyllene fruktkött och en slät, saftig konsistens.</p>
+                </div>
+
+                <div class="card" data-type="purple">
+                    <h4>Purple Majesty</h4>
+                    <img src="../static/images/purple_potatoes.jpg" alt="Lila potatisar uppskurna">
+                    <p class="description" onclick="toggleText(this)">Beskrivning här...</p>
+                    <p class="hidden-text">Dessa små, avlånga potatisar har ett mycket mörklila skal och fruktkött, som är både saftigt och fast. De behåller sin färg när de tillagas.</p>
+                </div>
+
+                <div class="card" data-type="yellow">
+                    <h4>Yukon Gold</h4>
+                    <img src="../static/images/golden_potatoes.jpg" alt="Gula potatisar på ett bord">
+                    <p class="description" onclick="toggleText(this)">Beskrivning här...</p>
+                    <p class="hidden-text">Denna vanliga potatis är känd för sitt tunna skal som inte behöver skalas. De är medelstora med krämigt, gult fruktkött som ligger mitt emellan stärkelseartat och vaxartat.</p>
+                </div>
+
+                <div class="card" data-type="red">
+                    <h4>Desiree</h4>
+                    <img src="../static/images/desiree_potato.jpg" alt="Desiree potatis">
+                    <p class="description" onclick="toggleText(this)">Beskrivning här...</p>
+                    <p class="hidden-text">Desiree är en röd potatis med mjukt fruktkött. Den passar bra till mos och ugnsrätter.</p>
+                </div>
+
+                <div class="card" data-type="yellow">
+                    <h4>Maris Piper</h4>
+                    <img src="../static/images/MarisPiper_potato.jpg" alt="Maris Piper potatis">
+                    <p class="description" onclick="toggleText(this)">Beskrivning här...</p>
+                    <p class="hidden-text">Maris Piper är en populär potatis med fluffig konsistens. Den används ofta till pommes frites och mos.</p>
+                </div>
+
+                <div class="card" data-type="purple">
+                    <h4>Vitelotte</h4>
+                    <img src="../static/images/Vitelotte_potato.jpg" alt="Vitelotte potatis">
+                    <p class="description" onclick="toggleText(this)">Beskrivning här...</p>
+                    <p class="hidden-text">Vitelotte är en lila potatis med nötaktig smak. Den behåller sin färg även efter tillagning.</p>
+                </div>
+
+                <div class="card" data-type="yellow">
+                    <h4>King Edward</h4>
+                    <img src="../static/images/KingEdward_potato.jpg" alt="King Edward potatis">
+                    <p class="description" onclick="toggleText(this)">Beskrivning här...</p>
+                    <p class="hidden-text">King Edward är en klassisk potatis med mjölig konsistens. Den är perfekt för bakning och mos.</p>
+                </div>
+
+                <div class="card" data-type="red">
+                    <h4>Norland</h4>
+                    <img src="../static/images/Norland_potato.jpg" alt="Norland potatis">
+                    <p class="description" onclick="toggleText(this)">Beskrivning här...</p>
+                    <p class="hidden-text">Norland är en tidig röd potatis med mild smak. Den passar bra kokt eller i sallader.</p>
+                </div>
+
+                <div class="card" data-type="purple">
+                    <h4>Purple Viking</h4>
+                    <img src="../static/images/PurpleViking_potato.jpg" alt="Purple Viking potatis">
+                    <p class="description" onclick="toggleText(this)">Beskrivning här...</p>
+                    <p class="hidden-text">Purple Viking har ett färgstarkt skal och krämigt fruktkött. Den fungerar bra i många olika rätter.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-text">
+                <h3>Potatiser</h3>
+                <p>Allt om världens bästa potatisar.</p>
+            </div>
+            <div class="sponsor">
+                <h4>Sponsor:</h4>
+                <p>🍅 Tomato Inc.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../static/logic.js"></script>
+</body>
+
+</html>

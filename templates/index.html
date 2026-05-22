@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="En rolig hemsida om världens bästa potatisar! Se olika sorter, hantera dina favoriträtter och hitta info.">
+
+    <title>Potatiser</title>
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <nav>
+            <a href="/">Home</a>
+            <a href="/potatoes">Potatiser</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Potatiser är bäst</h2>
+        </section>
+
+        <section class="potatisDisplay">
+            <h3>Olika typer av potatiser</h3>
+
+            <div class="cards">
+                <div class="card">
+                    <h4>Röda Potatiser</h4>
+                    <img src="../static/images/red_potatoes.jpg" alt="Röda potatisar i en skål">
+                    <p class="description" onclick="toggleText(this)">
+                        Beskrivning här...
+                    </p>
+                    <p class="hidden-text">
+                        Även känd som Red Bliss, dessa mångsidiga medelstora potatisar med röd skal har gyllene
+                        fruktkött och en slät, saftig konsistens.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h4>Purple Majesty</h4>
+                    <img src="../static/images/purple_potatoes.jpg" alt="Lila potatisar uppskurna">
+                    <p class="description" onclick="toggleText(this)">
+                        Beskrivning här...
+                    </p>
+                    <p class="hidden-text">
+                        Dessa små, avlånga potatisar har ett mycket mörklila skal och fruktkött, som är både saftigt och
+                        fast. De behåller sin färg när de tillagas.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h4>Yukon Gold</h4>
+                    <img src="../static/images/golden_potatoes.jpg" alt="Gula potatisar på ett bord">
+                    <p class="description" onclick="toggleText(this)">
+                        Beskrivning här...
+                    </p>
+                    <p class="hidden-text">
+                        Denna vanliga potatis är känd för sitt tunna skal som inte behöver skalas. De är medelstora med
+                        krämigt, gult fruktkött som ligger mitt emellan stärkelseartat och vaxartat.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="backend">
+            <div class="favorites">
+                <h3>Favoriträtter</h3>
+                <ul>
+                    {% for dish in dishes %}
+                    <li>
+                        {{ dish['name'] }}
+                        <form action="/delete" method="POST" style="display:inline;">
+                            <input type="hidden" name="dish" value="{{ dish['name'] }}">
+                            <button type="submit" class="delete-btn">X</button>
+                        </form>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <form action="/add" method="POST" class="add-form">
+                    <input type="text" name="dish" placeholder="Lägg till maträtt..." required>
+                    <button type="submit">Tilllägg</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="map">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2056.5634396833893!2d13.192883811580558!3d58.97226747433672!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4644a8994362a9bd%3A0x445afff7409c5f00!2sBodaholms%20G%C3%A5rd!5e0!3m2!1ssv!2sse!4v1776343080501!5m2!1ssv!2sse"
+                title="Google Maps som visar potatisodlingar i Sverige" width="100%" height="300" style="border:0;"
+                allowfullscreen="" loading="lazy">
+            </iframe>
+        </section>
+
+        <section class="potato-table">
+            <h3>Potatis Information</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Namn</th>
+                            <th>Färg</th>
+                            <th>Konsistens</th>
+                            <th>Bäst för</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Yukon Gold</td>
+                            <td>Gul</td>
+                            <td>Krämig</td>
+                            <td>Mos</td>
+                        </tr>
+                        <tr>
+                            <td>Vitelotte</td>
+                            <td>Lila</td>
+                            <td>Fast</td>
+                            <td>Ugn</td>
+                        </tr>
+                        <tr>
+                            <td>Desiree</td>
+                            <td>Röd</td>
+                            <td>Mjuk</td>
+                            <td>Bakning</td>
+                        </tr>
+                        <tr>
+                            <td>King Edward</td>
+                            <td>Gul</td>
+                            <td>Mjölig</td>
+                            <td>Pommes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-text">
+                <h3>Potatiser</h3>
+                <p>Allt om världens bästa potatisar.</p>
+            </div>
+            <div class="sponsor">
+                <h4>Sponsor:</h4>
+                <p>🍅 Tomato Inc.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../static/logic.js"></script>
+</body>
+
+</html>
